@@ -175,7 +175,13 @@
     .abanico figure:hover img { transform: scale(1.06); }
     .abanico:has(figure:hover) figure:not(:hover) { filter: brightness(0.75) saturate(0.85); }
     @media (max-width: 700px) { .abanico { --w: 24vw; --k: 0.62; --rs: 0.6; padding: 50px 0 40px; } .abanico figure { border-radius: 12px; } }
-
+/* Más trabajos: grilla debajo del abanico */
+.mas-trabajos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1000px; margin: 30px auto 0; padding: 0 20px; }
+.mas-trabajos figure { margin: 0; border-radius: 14px; overflow: hidden; background: #f3f4f6; box-shadow: 0 10px 28px rgba(0,0,0,0.16); cursor: zoom-in; transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease; }
+.mas-trabajos figure:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(0,0,0,0.28); }
+.mas-trabajos img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.9s cubic-bezier(.2,.8,.2,1); }
+.mas-trabajos figure:hover img { transform: scale(1.06); }
+@media (max-width: 600px) { .mas-trabajos { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
     /* Vista ampliada con navegación */
     .lb-nav { position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px; padding: 0; border-radius: 50%; background: rgba(255,255,255,0.12); font-size: 30px; line-height: 1; }
     .lb-prev { left: 18px; }
@@ -523,7 +529,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </figure>
     </div>
 </section>
-
+       <div class="mas-trabajos">
+        <figure><img src="/assets/vidrio8.jpg" alt="Trabajo de vidriería de Hábitat Confortable en Canning" loading="lazy"></figure>
+        <figure><img src="/assets/vidrio9.jpg" alt="Trabajo de vidriería de Hábitat Confortable en Canning" loading="lazy"></figure>
+        <figure><img src="/assets/vidrio10.jpg" alt="Trabajo de vidriería de Hábitat Confortable en Canning" loading="lazy"></figure>
+        <figure><img src="/assets/vidrio11.jpg" alt="Trabajo de vidriería de Hábitat Confortable en Canning" loading="lazy"></figure>
+        <figure><img src="/assets/vidrio12.jpg" alt="Trabajo de vidriería de Hábitat Confortable en Canning" loading="lazy"></figure>
+        <figure><img src="/assets/vidrio13.jpg" alt="Trabajo de vidriería de Hábitat Confortable en Canning" loading="lazy"></figure>
+        <figure><img src="/assets/vidrio14.jpg" alt="Trabajo de vidriería de Hábitat Confortable en Canning" loading="lazy"></figure>
+        <figure><img src="/assets/vidrio15.jpg" alt="Trabajo de vidriería de Hábitat Confortable en Canning" loading="lazy"></figure>
+    </div>
 <!-- ============ RESEÑAS ============ -->
 <!-- Texto literal de las reseñas de Google (nombre como figura en Google). -->
 <section id="resenas" class="coverage-section">
