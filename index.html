@@ -58,11 +58,40 @@
     .about-features-grid .feature-card i { margin-top: 3px; }
     .feature-desc { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; line-height: 1.5; opacity: 0.8; }
 
-    /* "Lo que hace la diferencia": el style.css fija .contenedor-principal en height: 100vh y con el CTA nuevo
-       el contenido se desbordaría. Además, 5 tarjetas quedan mejor con la última fila centrada. */
-    .elegirnos-section-dark .contenedor-principal { height: auto; }
-    .elegirnos-section-dark .grilla-tarjetas-dark { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
-    .elegirnos-section-dark .tarjeta-dark { flex: 0 1 calc((100% - 4rem) / 3); min-width: 280px; }
+    /* "Lo que hace la diferencia": tarjetas con foto. En escritorio son 3 columnas y la del equipo ocupa 2,
+       así las 5 tarjetas completan dos filas sin dejar huecos. */
+    .elegirnos-section-dark .contenedor-principal { height: auto; min-height: 0; }
+    .dif-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; margin-bottom: 3.5rem; }
+    .dif-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #2a343b; border-radius: 12px; background: #1a2226; text-align: left; transition: border-color 0.3s ease; }
+    .dif-card-ancha { grid-column: span 2; }
+    .dif-foto { height: 280px; overflow: hidden; }
+    .dif-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .dif-card-ancha .dif-foto { position: relative; flex: 1 0 280px; height: auto; }
+    .dif-card-ancha .dif-foto img { position: absolute; inset: 0; object-position: center 40%; }
+    .dif-texto { padding: 24px 26px 28px; }
+    .dif-texto h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 10px; font-size: 1.2rem; font-weight: 600; line-height: 1.3; color: #ffffff; }
+    .dif-texto h3 i { flex: none; font-size: 1.15rem; color: #28a745; }
+    .dif-texto p { margin: 0; max-width: 62ch; font-size: 0.95rem; line-height: 1.6; color: #b0bec5; }
+    @media (hover: hover) {
+        .dif-card:hover { border-color: #28a745; }
+        .dif-card:hover .dif-foto img { transform: scale(1.04); }
+    }
+    @media (max-width: 1000px) {
+        .dif-grid { grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; }
+    }
+    @media (max-width: 768px) {
+        .elegirnos-section-dark { padding: 60px 18px; }
+        .elegirnos-section-dark .contenedor-principal { padding: 0; }
+        .elegirnos-section-dark .titulo-seccion-dark h2 { font-size: 1.8rem; line-height: 1.25; }
+    }
+    @media (max-width: 640px) {
+        .dif-grid { grid-template-columns: 1fr; gap: 18px; }
+        .dif-card-ancha { grid-column: auto; }
+        .dif-foto { height: 230px; }
+        .dif-card-ancha .dif-foto { flex-basis: 230px; }
+        .dif-texto { padding: 20px 20px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .dif-foto img { transition: none; } .dif-card:hover .dif-foto img { transform: none; } }
 
     /* Productos: 7 tarjetas (4 + 3 centradas) */
     .products-grid-7 { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; width: 100%; }
@@ -94,7 +123,6 @@
     .faq-answer p { margin: 0; }
 
     @media (max-width: 768px) {
-        .elegirnos-section-dark .tarjeta-dark,
         .products-grid-7 .product-card-dark { flex: 1 1 100%; min-width: 0; }
     }
 
@@ -133,18 +161,10 @@
   "currenciesAccepted": "ARS",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Mariano Castex 1250",
     "addressLocality": "Canning",
     "addressRegion": "Buenos Aires",
-    "postalCode": "1804",
     "addressCountry": "AR"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -34.8595049,
-    "longitude": -58.5022333
-  },
-  "hasMap": "https://maps.app.goo.gl/oRB8fnyXVcPp5wda8",
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -332,36 +352,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p>De lejos, todas las ventanas de aluminio parecen iguales. La diferencia se nota a los seis meses: en el sellado que no falla, en la corrediza que sigue deslizando suave, en el silencio que se mantiene aunque pase un camión.</p>
         </div>
 
-        <div class="grilla-tarjetas-dark">
-            <div class="tarjeta-dark">
-                <div class="icono-dark"><i class="fas fa-temperature-arrow-down"></i></div>
-                <h3>Aluminio con DVH: luz y aislación</h3>
-                <p>Marcos finos que dejan entrar más luz y un doble vidrio armado en nuestra planta que frena el frío y el ruido, para que no tengas que elegir entre una casa luminosa y una casa templada.</p>
-            </div>
+        <div class="dif-grid">
+            <article class="dif-card">
+                <div class="dif-foto"><img src="assets/ventana-aluminio-corrediza.jpg" alt="Ventana corrediza de aluminio blanco colocada en una casa con frente de piedra" width="1100" height="825" loading="lazy" decoding="async"></div>
+                <div class="dif-texto">
+                    <h3><i class="fas fa-temperature-arrow-down" aria-hidden="true"></i> Aluminio con DVH: luz y aislación</h3>
+                    <p>Marcos finos que dejan entrar más luz y un doble vidrio armado en nuestra planta que frena el frío y el ruido, para que no tengas que elegir entre una casa luminosa y una casa templada.</p>
+                </div>
+            </article>
 
-            <div class="tarjeta-dark">
-                <div class="icono-dark"><i class="fas fa-ruler-combined"></i></div>
-                <h3>Fabricación a medida</h3>
-                <p>Cada abertura se adapta milimétricamente a tu obra, para que no termines forzando una medida estándar donde no entra bien.</p>
-            </div>
+            <article class="dif-card">
+                <div class="dif-foto"><img src="assets/aberturas-a-medida-obra.jpg" alt="Colocación de ventanas y puerta corrediza de aluminio a medida en una casa en construcción" width="880" height="660" loading="lazy" decoding="async"></div>
+                <div class="dif-texto">
+                    <h3><i class="fas fa-ruler-combined" aria-hidden="true"></i> Fabricación a medida</h3>
+                    <p>Cada abertura se adapta milimétricamente a tu obra, para que no termines forzando una medida estándar donde no entra bien.</p>
+                </div>
+            </article>
 
-            <div class="tarjeta-dark">
-                <div class="icono-dark"><i class="fas fa-comments"></i></div>
-                <h3>Asesoramiento personalizado</h3>
-                <p>Te acompañamos desde la primera medida hasta el detalle final, para que no tengas que adivinar qué línea de aluminio te conviene.</p>
-            </div>
+            <article class="dif-card">
+                <div class="dif-foto"><img src="assets/instalacion-sellado-ventana.jpg" alt="Técnico de Hábitat Confortable sellando una ventana de aluminio en obra" width="840" height="630" loading="lazy" decoding="async"></div>
+                <div class="dif-texto">
+                    <h3><i class="fas fa-tools" aria-hidden="true"></i> Instalación profesional</h3>
+                    <p>Colocación en obra con técnicos experimentados, para que el sellado quede como tiene que quedar la primera vez.</p>
+                </div>
+            </article>
 
-            <div class="tarjeta-dark">
-                <div class="icono-dark"><i class="fas fa-tools"></i></div>
-                <h3>Instalación profesional</h3>
-                <p>Colocación en obra con técnicos experimentados, para que el sellado quede como tiene que quedar la primera vez.</p>
-            </div>
+            <article class="dif-card dif-card-ancha">
+                <div class="dif-foto"><img src="assets/equipo-habitat-confortable.jpg" alt="Equipo de Hábitat Confortable" width="1100" height="680" loading="lazy" decoding="async"></div>
+                <div class="dif-texto">
+                    <h3><i class="fas fa-comments" aria-hidden="true"></i> Asesoramiento personalizado</h3>
+                    <p>Te acompañamos desde la primera medida hasta el detalle final, para que no tengas que adivinar qué línea de aluminio te conviene.</p>
+                </div>
+            </article>
 
-            <div class="tarjeta-dark">
-                <div class="icono-dark"><i class="fas fa-shield-alt"></i></div>
-                <h3>Calidad con respaldo</h3>
-                <p>Trabajamos con marcas líderes y hacemos seguimiento después de la colocación, porque en la terminación está la diferencia entre algo que dura y algo que hay que volver a tocar en dos años.</p>
-            </div>
+            <article class="dif-card">
+                <div class="dif-foto"><img src="assets/puerta-corrediza-ajuste.jpg" alt="Técnico ajustando una puerta corrediza de vidrio en una casa" width="720" height="540" loading="lazy" decoding="async"></div>
+                <div class="dif-texto">
+                    <h3><i class="fas fa-shield-alt" aria-hidden="true"></i> Calidad con respaldo</h3>
+                    <p>Trabajamos con marcas líderes y hacemos seguimiento después de la colocación, porque en la terminación está la diferencia entre algo que dura y algo que hay que volver a tocar en dos años.</p>
+                </div>
+            </article>
         </div>
 
         <div class="pie-seccion-dark">
@@ -859,11 +889,11 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="resenas" class="reviews-section">
     <div class="reviews-inner">
         <h2>Lo que dicen nuestros clientes en Google</h2>
-        <p class="reviews-intro">Tenemos 38 reseñas y 5.0 de puntuación en nuestro perfil de Google. No lo decimos nosotros: lo dicen los clientes que ya cambiaron sus aberturas con nosotros.</p>
+        <p class="reviews-intro">Tenemos 55 reseñas y 4.9 de puntuación en nuestro perfil de Google. No lo decimos nosotros: lo dicen los clientes que ya cambiaron sus aberturas con nosotros.</p>
 
         <div class="rating-badge">
             <span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
-            <span>5.0 en Google · 38 reseñas</span>
+            <span>4.9 en Google · 55 reseñas</span>
         </div>
 
         <div class="reviews-grid">
@@ -878,7 +908,7 @@ document.addEventListener("DOMContentLoaded", function () {
             -->
         </div>
 
-        <!-- Enlace provisorio: usa el perfil de Google Maps que ya figura en el schema (hasMap).
+        <!-- Enlace provisorio: usa el perfil de Google Maps del negocio.
              Reemplazar por el enlace directo a las reseñas cuando lo tengas. -->
         <a class="reviews-link" href="https://maps.app.goo.gl/oRB8fnyXVcPp5wda8" target="_blank" rel="noopener noreferrer">Ver todas las reseñas en Google →</a>
     </div>
@@ -957,16 +987,6 @@ document.addEventListener("DOMContentLoaded", function () {
             <p style="margin-top: 14px; font-size: 14px; color: #4b5563;">Tu casa templada y silenciosa empieza con una visita de medición.</p>
         </div>
 
-        <div class="map-container">
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3273.8695537835815!2d-58.50223330000001!3d-34.8595049!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcd7e08c13d845%3A0x1cdcbe656239398c!2sHabitat%20Confortable%20-%20Fabrica%20de%20Aberturas!5e0!3m2!1ses-419!2scl!4v1785798049032!5m2!1ses-419!2scl"
-                style="border:0;"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin">
-            </iframe>
-        </div>
-
     </div>
 </section>
 
@@ -1007,11 +1027,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 <h3>Contacto</h3>
                 <ul>
                     <li>
-                        <a href="https://maps.app.goo.gl/GKNmkA3rWffdEVEf7" target="_blank">
+                        <a href="#cobertura">
                             <i class="fa-solid fa-location-dot" style="margin-top: 4px;"></i>
                             <span>
-                                <strong>Oficina Comercial:</strong> Mariano Castex 1250, Canning<br>
-                                <small style="color: #a0aec0; font-size: 12px; display: inline-block; margin-top: 2px;">Retiro de pedidos en fábrica(Con cita previa)</small>
+                                Canning y zona sur<br>
+                                <small style="color: #a0aec0; font-size: 12px; display: inline-block; margin-top: 2px;">Retiro de pedidos en fábrica (con cita previa)</small>
                             </span>
                         </a>
                     </li>
